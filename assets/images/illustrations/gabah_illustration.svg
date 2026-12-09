@@ -1,0 +1,142 @@
+<svg width="393" height="189" viewBox="0 0 393 189" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Clip path for woven burlap sack body -->
+    <clipPath id="sackBodyClip">
+      <path d="M67 84C96 96 176 96 208 84C215 110 223 132 238 150C241 154 238 159 231 159C216 159 205 157 195 156C162 165 112 165 78 156C68 157 57 159 44 159C37 159 35 154 39 149C54 131 61 108 67 84Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft elliptical ground shadow -->
+  <ellipse cx="196" cy="159" rx="178" ry="14" fill="#14233B" fill-opacity="0.06"/>
+
+  <!-- Golden Paddy Stalks (behind right side of sack) -->
+  <g>
+    <!-- Stems -->
+    <path d="M219 135C228 102 242 74 261 52" stroke="#BD8B2E" stroke-width="2" stroke-linecap="round"/>
+    <path d="M222 135C236 105 256 84 281 74" stroke="#BD8B2E" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M220 135C232 108 242 78 241 31" stroke="#BD8B2E" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Left tall slender leaf -->
+    <path d="M219 135C226 102 235 66 241 30C246 58 242 96 225 135Z" fill="#F4C465" stroke="#BD8B2E" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M222 131C231 98 238 66 241 34" stroke="#BD8B2E" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- Right arching leaf -->
+    <path d="M223 134C244 102 277 88 310 104C279 98 250 111 227 136Z" fill="#F4C465" stroke="#BD8B2E" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M226 134C247 107 277 97 305 103" stroke="#BD8B2E" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- Upper paddy head (paired golden grains) -->
+    <g stroke="#BD8B2E" stroke-width="1.4" stroke-linejoin="round">
+      <!-- Left row of grains -->
+      <ellipse cx="261" cy="52" rx="4.5" ry="7.8" transform="rotate(-12 261 52)" fill="#F6C968"/>
+      <ellipse cx="269" cy="44" rx="4.5" ry="7.8" transform="rotate(-16 269 44)" fill="#F6C968"/>
+      <ellipse cx="278" cy="37" rx="4.5" ry="7.5" transform="rotate(-22 278 37)" fill="#F6C968"/>
+      <ellipse cx="288" cy="31" rx="4.3" ry="7.2" transform="rotate(-28 288 31)" fill="#F6C968"/>
+      <ellipse cx="299" cy="27" rx="4.2" ry="7" transform="rotate(-36 299 27)" fill="#F6C968"/>
+      <ellipse cx="310" cy="24" rx="4" ry="6.8" transform="rotate(-42 310 24)" fill="#F6C968"/>
+      <!-- Right row of grains -->
+      <ellipse cx="270" cy="56" rx="4.4" ry="7.5" transform="rotate(34 270 56)" fill="#F4C465"/>
+      <ellipse cx="279" cy="49" rx="4.4" ry="7.5" transform="rotate(30 279 49)" fill="#F4C465"/>
+      <ellipse cx="289" cy="43" rx="4.3" ry="7.2" transform="rotate(26 289 43)" fill="#F4C465"/>
+      <ellipse cx="299" cy="37" rx="4.2" ry="7" transform="rotate(22 299 37)" fill="#F4C465"/>
+      <ellipse cx="309" cy="32" rx="4" ry="6.8" transform="rotate(18 309 32)" fill="#F4C465"/>
+      <!-- Tip grain -->
+      <ellipse cx="321" cy="25" rx="6.8" ry="3.8" transform="rotate(-20 321 25)" fill="#F6C968"/>
+    </g>
+
+    <!-- Lower paddy head -->
+    <g stroke="#BD8B2E" stroke-width="1.4" stroke-linejoin="round">
+      <ellipse cx="281" cy="75" rx="4.3" ry="7.2" transform="rotate(-10 281 75)" fill="#F6C968"/>
+      <ellipse cx="290" cy="69" rx="4.3" ry="7.2" transform="rotate(-14 290 69)" fill="#F6C968"/>
+      <ellipse cx="300" cy="65" rx="4.2" ry="7" transform="rotate(-18 300 65)" fill="#F6C968"/>
+      <ellipse cx="310" cy="62" rx="4" ry="6.8" transform="rotate(-22 310 62)" fill="#F6C968"/>
+      <ellipse cx="321" cy="61" rx="3.8" ry="6.5" transform="rotate(-28 321 61)" fill="#F6C968"/>
+
+      <ellipse cx="290" cy="81" rx="4.2" ry="7" transform="rotate(36 290 81)" fill="#F4C465"/>
+      <ellipse cx="300" cy="77" rx="4.2" ry="7" transform="rotate(32 300 77)" fill="#F4C465"/>
+      <ellipse cx="310" cy="74" rx="4" ry="6.8" transform="rotate(28 310 74)" fill="#F4C465"/>
+      <ellipse cx="320" cy="73" rx="3.8" ry="6.5" transform="rotate(24 320 73)" fill="#F4C465"/>
+      <ellipse cx="331" cy="72" rx="3.8" ry="6.2" transform="rotate(20 331 72)" fill="#F4C465"/>
+      <!-- Tip grain -->
+      <ellipse cx="342" cy="67" rx="6.5" ry="3.6" transform="rotate(-10 342 67)" fill="#F6C968"/>
+    </g>
+  </g>
+
+  <!-- Woven Burlap Sack (Karung Gabah) -->
+  <g>
+    <!-- Sack body base -->
+    <path d="M67 84C96 96 176 96 208 84C215 110 223 132 238 150C241 154 238 159 231 159C216 159 205 157 195 156C162 165 112 165 78 156C68 157 57 159 44 159C37 159 35 154 39 149C54 131 61 108 67 84Z" fill="#DFC398"/>
+
+    <!-- Woven pattern clipped to sack body -->
+    <g clip-path="url(#sackBodyClip)">
+      <!-- Subtle body shading -->
+      <path d="M36 146C70 156 200 156 242 146V166H36V146Z" fill="#CCA979" fill-opacity="0.65"/>
+
+      <!-- Crisp horizontal & vertical weave tiles -->
+      <g stroke-width="3" stroke-linecap="round">
+        <!-- Row 1 (y=96) -->
+        <path d="M64 96H74M86 96H96M108 96H118M130 96H140M152 96H162M174 96H184M196 96H206" stroke="#C8A575"/>
+        <path d="M79 91V101M101 91V101M123 91V101M145 91V101M167 91V101M189 91V101" stroke="#EBDCB9"/>
+        <!-- Row 2 (y=106) -->
+        <path d="M58 106H68M80 106H90M102 106H112M124 106H134M146 106H156M168 106H178M190 106H200M210 106H220" stroke="#EBDCB9"/>
+        <path d="M73 101V111M95 101V111M117 101V111M139 101V111M161 101V111M183 101V111M205 101V111" stroke="#C8A575"/>
+        <!-- Row 3 (y=116) -->
+        <path d="M52 116H62M74 116H84M96 116H106M118 116H128M140 116H150M162 116H172M184 116H194M206 116H216" stroke="#C8A575"/>
+        <path d="M67 111V121M89 111V121M111 111V121M133 111V121M155 111V121M177 111V121M199 111V121" stroke="#EBDCB9"/>
+        <!-- Row 4 (y=126) -->
+        <path d="M46 126H56M68 126H78M90 126H100M112 126H122M134 126H144M156 126H166M178 126H188M200 126H210M220 126H230" stroke="#EBDCB9"/>
+        <path d="M61 121V131M83 121V131M105 121V131M127 121V131M149 121V131M171 121V131M193 121V131M215 121V131" stroke="#C8A575"/>
+        <!-- Row 5 (y=136) -->
+        <path d="M42 136H52M64 136H74M86 136H96M108 136H118M130 136H140M152 136H162M174 136H184M196 136H206M218 136H228" stroke="#C8A575"/>
+        <path d="M57 131V141M79 131V141M101 131V141M123 131V141M145 131V141M167 131V141M189 131V141M211 131V141" stroke="#EBDCB9"/>
+        <!-- Row 6 (y=146) -->
+        <path d="M40 146H50M62 146H72M84 146H94M106 146H116M128 146H138M150 146H160M172 146H182M194 146H204M216 146H226" stroke="#EBDCB9"/>
+        <path d="M55 141V151M77 141V151M99 141V151M121 141V151M143 141V151M165 141V151M187 141V151M209 141V151" stroke="#C8A575"/>
+        <!-- Row 7 (y=156) -->
+        <path d="M74 156H84M96 156H106M118 156H128M140 156H150M162 156H172M184 156H194" stroke="#C8A575"/>
+
+        <!-- Subtle blue & orange woven accent threads -->
+        <path d="M74 116H84M102 106H112M168 106H178M190 106H200" stroke="#90C3E4"/>
+        <path d="M95 101V111M111 111V121M177 111V121M189 131V141" stroke="#90C3E4"/>
+        <path d="M118 136H128M152 136H162M174 116H184" stroke="#E9A246"/>
+        <path d="M89 121V131M123 131V141M193 121V131" stroke="#E9A246"/>
+      </g>
+
+      <!-- Side seam dashed stitching -->
+      <path d="M71 88C65 110 58 132 43 151" stroke="#262626" stroke-width="1.3" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+      <path d="M204 88C210 110 218 132 233 151" stroke="#262626" stroke-width="1.3" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bottom corner fold accents -->
+    <path d="M58 148L77 156" stroke="#262626" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M217 148L196 156" stroke="#262626" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Sack body outer outline -->
+    <path d="M67 84C96 96 176 96 208 84C215 110 223 132 238 150C241 154 238 159 231 159C216 159 205 157 195 156C162 165 112 165 78 156C68 157 57 159 44 159C37 159 35 154 39 149C54 131 61 108 67 84Z" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Sack inner opening -->
+    <path d="M68 54C68 42 104 36 137 36C170 36 206 42 206 54C206 72 176 85 137 85C98 85 68 72 68 54Z" fill="#C4A070"/>
+    <path d="M74 56C90 46 115 42 139 42C166 42 188 47 200 56C191 71 166 80 137 80C108 80 83 71 74 56Z" fill="#B58E5B"/>
+    <path d="M84 68C105 59 162 59 191 68C177 78 158 83 137 83C116 83 98 78 84 68Z" fill="#A67E4D" fill-opacity="0.7"/>
+
+    <!-- Folded collar / sack lip -->
+    <path d="M67 45C88 40 107 27 134 27C158 27 177 41 206 44C215 45 219 52 217 60C221 67 221 76 213 82C189 98 157 103 134 103C113 103 104 91 84 85C67 80 56 76 56 66C56 59 61 57 62 53C61 48 63 46 67 45ZM74 54C74 63 102 74 137 74C172 74 200 63 200 54C200 47 170 38 137 38C104 38 74 47 74 54Z" fill="#EAD6B5" fill-rule="evenodd" clip-rule="evenodd" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Inner lip fold curve & collar crease -->
+    <path d="M114 71C130 74 146 77 161 81" stroke="#262626" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M62 67C74 73 92 78 112 83" stroke="#C8A87A" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M167 84C185 81 201 74 212 67" stroke="#C8A87A" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Collar side dashed stitch -->
+    <path d="M65 56C63 62 63 68 65 73" stroke="#262626" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+    <path d="M210 56C212 62 212 68 210 73" stroke="#262626" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Shallow Light-Blue Tray / Pan (bottom right) -->
+  <g>
+    <!-- Tray lower body -->
+    <path d="M256 144L261 154C263 160 282 164 302 164C322 164 341 160 343 154L348 144H256Z" fill="#B3D2E5" stroke="#262626" stroke-width="1.7" stroke-linejoin="round"/>
+    <!-- Tray outer top rim -->
+    <ellipse cx="302" cy="141.5" rx="50" ry="12.5" fill="#E6F1F8" stroke="#262626" stroke-width="1.7"/>
+    <!-- Tray inner wall & flat base -->
+    <ellipse cx="302" cy="141.5" rx="44" ry="9.5" fill="#A9C9DF" stroke="#262626" stroke-width="1.4"/>
+    <path d="M261 144C267 139.5 283 137 302 137C321 137 337 139.5 343 144C336 148.5 320 151 302 151C284 151 268 148.5 261 144Z" fill="#EBF4FA" stroke="#262626" stroke-width="1.2"/>
+  </g>
+</svg>

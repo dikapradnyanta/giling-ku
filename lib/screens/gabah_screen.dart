@@ -74,6 +74,7 @@ class _GabahScreenState extends State<GabahScreen> {
             message:
                 'Catat gabah yang masuk hari ini untuk mulai menghitung hasil beras dan dedak.',
             icon: Icons.grain_rounded,
+            assetPath: 'assets/images/illustrations/gabah_illustration.svg',
             action: PrimaryButton(
               label: 'Terima Gabah',
               icon: Icons.add_rounded,

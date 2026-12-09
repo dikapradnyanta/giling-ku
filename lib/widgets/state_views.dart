@@ -12,12 +12,16 @@ class EmptyState extends StatelessWidget {
     this.message,
     this.icon = Icons.inbox_rounded,
     this.action,
+    this.assetPath,
   });
 
   final String title;
   final String? message;
   final IconData icon;
   final Widget? action;
+
+  /// Ilustrasi SVG asli (assets/images/illustrations/). Kalau null dipakai ikon.
+  final String? assetPath;
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +36,11 @@ class EmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // TODO(asset): Ganti placeholder dengan ilustrasi final
-          IllustrationPlaceholder(icon: icon, size: AppSizes.illustrationSize),
+          IllustrationPlaceholder(
+            icon: icon,
+            size: AppSizes.illustrationSize,
+            assetPath: assetPath,
+          ),
           const SizedBox(height: AppSizes.cardGap),
           Text(title, style: AppText.heading, textAlign: TextAlign.center),
           if (message != null) ...[
@@ -127,10 +134,10 @@ class ErrorView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // TODO(asset): Ganti placeholder dengan ilustrasi final
-              const IllustrationPlaceholder(
+              IllustrationPlaceholder(
                 icon: Icons.report_gmailerrorred_rounded,
                 size: AppSizes.illustrationSize,
+                assetPath: 'assets/images/illustrations/error_illustration.svg',
               ),
               const SizedBox(height: AppSizes.cardGap),
               Text(

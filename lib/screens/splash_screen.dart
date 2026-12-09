@@ -112,8 +112,7 @@ class _SplashScreenState extends State<SplashScreen>
         child: Column(
           children: [
             const Spacer(),
-            // TODO(asset): Ganti placeholder dengan logo resmi GilingKu
-            const AppLogo(size: AppSizes.logoLarge, color: AppColors.onPrimary),
+            const AppLogo.white(size: AppSizes.logoLarge),
             const SizedBox(height: AppSizes.sectionGap),
             Text(
               'GilingKu',
@@ -154,8 +153,7 @@ class _SplashScreenState extends State<SplashScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // TODO(asset): Ganti placeholder dengan logo resmi GilingKu
-          const AppLogo(size: AppSizes.logoHero),
+          const AppLogo.blueOrange(size: AppSizes.logoHero),
           const SizedBox(height: AppSizes.sectionGap),
           Text('GilingKu', style: AppText.title, textAlign: TextAlign.center),
           const SizedBox(height: AppSpacing.sm),

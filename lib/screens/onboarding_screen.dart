@@ -57,7 +57,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // TODO(asset): Ganti placeholder dengan ilustrasi hero penggilingan padi
+          // Ilustrasi hero penggilingan padi (assets/images/illustrations/)
           const Positioned(
             left: 0,
             right: 0,
@@ -65,8 +65,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Align(
               alignment: Alignment.bottomCenter,
               child: IllustrationPlaceholder(
-                icon: Icons.agriculture_rounded,
-                size: 260,
+                size: 320,
+                assetPath: 'assets/images/illustrations/gabah_illustration.svg',
               ),
             ),
           ),
@@ -107,8 +107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.border),
                         ),
-                        // TODO(asset): Ganti placeholder dengan logo resmi GilingKu
-                        child: const AppLogo(size: 32),
+                        child: const AppLogo.blueOrange(size: 32),
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       Text('GilingKu', style: AppText.heading),

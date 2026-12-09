@@ -83,7 +83,7 @@ class AppSizes {
   static const progressDotInner = 6.0; // titik dalam progress
   static const progressLine = 2.0; // garis penghubung progress
 
-  // Logo GilingKu (SVG di assets/images/gilingku_logo.svg)
+  // Logo GilingKu (SVG di assets/images/logo/)
   static const logoMark = 40.0; // logo di badge brand (onboarding)
   static const logoLarge = 96.0; // logo di splash tahap 1
   static const logoHero = 112.0; // logo di splash tahap 2

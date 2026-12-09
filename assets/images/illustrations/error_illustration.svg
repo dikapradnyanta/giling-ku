@@ -1,0 +1,93 @@
+<svg width="346" height="202" viewBox="0 0 346 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Floor bar -->
+  <rect x="16" y="177" width="313" height="8" rx="4" fill="#CCD6DD"/>
+  <rect x="16" y="177" width="313" height="3" rx="1.5" fill="#D9E1E7"/>
+
+  <!-- Warning Triangle -->
+  <g>
+    <path d="M168.4 20.6C170.4 17.1 175.4 17.1 177.4 20.6L195.2 51.6C197.2 55.1 194.7 59.5 190.7 59.5H155.1C151.1 59.5 148.6 55.1 150.6 51.6L168.4 20.6Z" fill="#F47266"/>
+    <path d="M174.5 21.8L192.4 52.8C193.2 54.2 192.2 56 190.5 56H179.5C184.5 50.5 182.5 35.5 174.5 21.8Z" fill="#FC8D80" fill-opacity="0.45"/>
+    <rect x="170.7" y="29" width="4.4" height="14" rx="2.2" fill="#FFFFFF"/>
+    <circle cx="172.9" cy="49.2" r="2.6" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Clipboard -->
+  <g>
+    <!-- Board -->
+    <rect x="47" y="71" width="80" height="106" rx="7" fill="#D9E1E7"/>
+    <path d="M47 169V170C47 173.866 50.134 177 54 177H120C123.866 177 127 173.866 127 170V169C127 172.866 123.866 176 120 176H54C50.134 176 47 172.866 47 169Z" fill="#B8C4CE"/>
+    <!-- Paper -->
+    <rect x="53" y="77" width="68" height="92" rx="4" fill="#FFFFFF"/>
+
+    <!-- Red Clip -->
+    <path d="M81 66C81 62.6863 83.6863 60 87 60C90.3137 60 93 62.6863 93 66V68H102C105.314 68 108 70.6863 108 74V77C108 78.6569 106.657 80 105 80H69C67.3431 80 66 78.6569 66 77V74C66 70.6863 68.6863 68 72 68H81V66Z" fill="#F47266"/>
+    <path d="M84 66C84 64.3431 85.3431 63 87 63C88.6569 63 90 64.3431 90 66V68H84V66Z" fill="#FC8D80" fill-opacity="0.5"/>
+    <rect x="66" y="77" width="42" height="3" rx="1.5" fill="#DF5C50"/>
+
+    <!-- Left icon: mini sack (checked) -->
+    <g>
+      <path d="M68.5 92.5C68.5 91.1 70 90 73 90C76 90 77.5 91.1 77.5 92.5C78.8 93.4 79.5 94.5 78.5 95.6C80.5 98.4 81.2 103.5 80.8 108.5C80.6 110.2 79.4 111.2 77.5 111.4C74.5 111.7 71.5 111.7 68.5 111.4C66.6 111.2 65.4 110.2 65.2 108.5C64.8 103.5 65.5 98.4 67.5 95.6C66.5 94.5 67.2 93.4 68.5 92.5Z" fill="#FDECEB" stroke="#F48C82" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M68 95.5C71 96.4 75 96.4 78 95.5" stroke="#F48C82" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="73" cy="103.5" rx="4" ry="2.6" fill="#6DB3F2"/>
+      <!-- Blue checkmark -->
+      <path d="M68 123.5L71.5 127L78.5 119.5" stroke="#5CA9ED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Right icon: grains (crossed) -->
+    <g>
+      <ellipse cx="101.5" cy="100.5" rx="3.8" ry="8.5" transform="rotate(14 101.5 100.5)" fill="#FFFFFF" stroke="#F4A59D" stroke-width="1.6"/>
+      <ellipse cx="105.5" cy="103.5" rx="3.4" ry="7.6" transform="rotate(24 105.5 103.5)" fill="#6DB3F2" stroke="#4D9CE6" stroke-width="1.4"/>
+      <!-- Red X -->
+      <path d="M97 120L104.5 127.5M104.5 120L97 127.5" stroke="#F48C82" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Summary text lines -->
+    <rect x="65" y="139" width="38" height="2.6" rx="1.3" fill="#CCD6DD"/>
+    <rect x="65" y="146" width="44" height="2.6" rx="1.3" fill="#CCD6DD"/>
+    <rect x="65" y="153" width="44" height="2.6" rx="1.3" fill="#CCD6DD"/>
+    <rect x="65" y="160" width="28" height="2.6" rx="1.3" fill="#CCD6DD"/>
+  </g>
+
+  <!-- Spilled grains (back layer) -->
+  <g>
+    <ellipse cx="215" cy="117.5" rx="5.8" ry="2.6" transform="rotate(-12 215 117.5)" fill="#FFFFFF" stroke="#9AA7B2" stroke-width="1.3"/>
+    <ellipse cx="204" cy="119" rx="5.8" ry="2.6" transform="rotate(-18 204 119)" fill="#D9E1E7" stroke="#8C99A4" stroke-width="1.3"/>
+    <ellipse cx="195" cy="123" rx="6" ry="2.7" transform="rotate(-32 195 123)" fill="#FFFFFF" stroke="#9AA7B2" stroke-width="1.3"/>
+    <ellipse cx="187" cy="129" rx="5.8" ry="2.6" transform="rotate(-48 187 129)" fill="#D9E1E7" stroke="#8C99A4" stroke-width="1.3"/>
+  </g>
+
+  <!-- Tilted Scale -->
+  <g>
+    <!-- Scale base & trapezoid column -->
+    <path d="M225 167L251 139H273L298 167H225Z" fill="#D9E1E7" stroke="#8A99A6" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M262 139H273L298 167H276L262 139Z" fill="#C6D1DA"/>
+    <rect x="219" y="167" width="85" height="10" rx="3" fill="#E6ECF0" stroke="#8A99A6" stroke-width="1.8"/>
+
+    <!-- Tilted support beam under pan -->
+    <path d="M211 141.5L296 101.5C298.5 100.3 301.2 102.5 300 105L296 109L215 147C212 148.4 209.2 142.4 211 141.5Z" fill="#CCD6DD" stroke="#8A99A6" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Pivot joint -->
+    <circle cx="262" cy="139" r="9.5" fill="#E6ECF0" stroke="#8A99A6" stroke-width="1.8"/>
+    <circle cx="262" cy="139" r="4.5" fill="#B8C5CF" stroke="#8A99A6" stroke-width="1.5"/>
+
+    <!-- Coral-red tilted scale pan -->
+    <path d="M192 130.5C228 117 268 100 299 82C299 82 294 111 260 128C226 145 198 143 192 130.5Z" fill="#F47266" stroke="#D95347" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M204 127.5C234 116.5 266 102.5 292 87C286.5 101 268.5 114.5 247 124C228 132 212 133 204 127.5Z" fill="#FC8D80"/>
+    <!-- Pan top rim highlight -->
+    <path d="M191 130.5C228 117 268 100 300 81.5" stroke="#D95347" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Spilled grains (front cascade onto floor) -->
+  <g>
+    <ellipse cx="195" cy="126.5" rx="5.5" ry="2.5" transform="rotate(-15 195 126.5)" fill="#FFFFFF" stroke="#9AA7B2" stroke-width="1.3"/>
+    <ellipse cx="185" cy="136.5" rx="6" ry="2.7" transform="rotate(-70 185 136.5)" fill="#D9E1E7" stroke="#8C99A4" stroke-width="1.3"/>
+    <ellipse cx="174" cy="144" rx="6" ry="2.7" transform="rotate(42 174 144)" fill="#FFFFFF" stroke="#9AA7B2" stroke-width="1.3"/>
+    <ellipse cx="168.5" cy="157" rx="6.2" ry="2.7" transform="rotate(84 168.5 157)" fill="#D9E1E7" stroke="#8C99A4" stroke-width="1.3"/>
+    <ellipse cx="176" cy="158" rx="6" ry="2.6" transform="rotate(-54 176 158)" fill="#FFFFFF" stroke="#9AA7B2" stroke-width="1.3"/>
+    <ellipse cx="184" cy="161.5" rx="6.2" ry="2.7" transform="rotate(74 184 161.5)" fill="#D9E1E7" stroke="#8C99A4" stroke-width="1.3"/>
+    <!-- Grains resting on floor bar -->
+    <ellipse cx="159" cy="173.5" rx="7" ry="2.8" fill="#FFFFFF" stroke="#9AA7B2" stroke-width="1.3"/>
+    <ellipse cx="173.5" cy="173" rx="7.2" ry="2.9" transform="rotate(14 173.5 173)" fill="#D9E1E7" stroke="#8C99A4" stroke-width="1.3"/>
+    <ellipse cx="189" cy="173.5" rx="7.2" ry="2.8" transform="rotate(-6 189 173.5)" fill="#FFFFFF" stroke="#9AA7B2" stroke-width="1.3"/>
+  </g>
+</svg>
