@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../logic/milling_rules.dart';
 import '../state/app_state.dart';
+import '../state/home_tabs.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/app_card.dart';
 import '../widgets/app_form_scaffold.dart';
@@ -34,9 +35,14 @@ class GilingSelesaiScreen extends StatelessWidget {
     return AppFormScaffold.plain(
       title: 'Giling Selesai',
       subtitle: 'Hasil Akhir',
-      actionLabel: 'Kembali ke Daftar Gabah',
+      actionLabel: 'Kembali ke Beranda',
+      secondaryActionLabel: 'Lihat Daftar Gabah',
       onBack: () => context.pop(),
-      onAction: () => context.pop(),
+      onAction: () => context.go('/'),
+      onSecondaryAction: () {
+        context.read<HomeTabs>().goto(2);
+        context.go('/');
+      },
       children: [
         AppCard(
           child: Column(

@@ -26,6 +26,15 @@ class AppState extends ChangeNotifier {
   /// Nama penggilingan (opsional) dari onboarding.
   String namaPenggilingan = '';
 
+  /// Lokasi / wilayah penggilingan (opsional, dari profil operator).
+  String lokasi = '';
+
+  /// Nomor telepon operator (opsional, dari profil operator).
+  String teleponOperator = '';
+
+  /// Apakah onboarding sudah pernah diisi.
+  bool get sudahOnboarding => namaOperator.isNotEmpty;
+
   Future<void> muat() async {
     // Hanya muat pertama yang tampil sebagai "memuat"; muat ulang (mis. setelah
     // menyimpan) tidak boleh membuat daftar berkedip jadi loading.
@@ -38,6 +47,8 @@ class AppState extends ChangeNotifier {
       daftarTransaksi = await _db.daftarTransaksi();
       namaOperator = await _db.pengaturan('nama_operator') ?? '';
       namaPenggilingan = await _db.pengaturan('nama_penggilingan') ?? '';
+      lokasi = await _db.pengaturan('lokasi') ?? '';
+      teleponOperator = await _db.pengaturan('telepon_operator') ?? '';
       status = StatusData.siap;
     } catch (e) {
       debugPrint('Gagal memuat data: $e');
@@ -59,6 +70,33 @@ class AppState extends ChangeNotifier {
       namaPenggilingan = penggilingan;
     }
     namaOperator = nama;
+    notifyListeners();
+  }
+
+  /// Simpan data profil operator (dipakai dari layar Edit Profil).
+  Future<void> simpanProfil({
+    required String nama,
+    String penggilingan = '',
+    String lokasi = '',
+    String telepon = '',
+  }) async {
+    await _db.simpanPengaturan('nama_operator', nama);
+    if (penggilingan.isNotEmpty) {
+      await _db.simpanPengaturan('nama_penggilingan', penggilingan);
+      namaPenggilingan = penggilingan;
+    }
+    await _db.simpanPengaturan('lokasi', lokasi);
+    await _db.simpanPengaturan('telepon_operator', telepon);
+    namaOperator = nama;
+    this.lokasi = lokasi;
+    teleponOperator = telepon;
+    notifyListeners();
+  }
+
+  /// Hapus nama operator -> onboarding tampil lagi.
+  Future<void> gantiOperator() async {
+    await _db.hapusPengaturan('nama_operator');
+    namaOperator = '';
     notifyListeners();
   }
 

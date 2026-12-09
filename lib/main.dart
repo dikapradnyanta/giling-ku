@@ -4,12 +4,14 @@ import 'package:provider/provider.dart';
 
 import 'screens/beranda_screen.dart';
 import 'screens/detail_giling_screen.dart';
+import 'screens/edit_profil_screen.dart';
 import 'screens/form_petani_screen.dart';
 import 'screens/gabah_screen.dart';
 import 'screens/giling_selesai_screen.dart';
 import 'screens/laporan_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/petani_screen.dart';
+import 'screens/profil_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/terima_gabah_screen.dart';
 import 'services/db_service.dart';
@@ -71,6 +73,8 @@ final GoRouter _router = GoRouter(
       builder: (_, state) =>
           GilingSelesaiScreen(id: int.parse(state.pathParameters['id']!)),
     ),
+    GoRoute(path: '/profil', builder: (_, __) => const ProfilScreen()),
+    GoRoute(path: '/profil/ubah', builder: (_, __) => const EditProfilScreen()),
   ],
 );
 

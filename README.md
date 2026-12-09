@@ -22,6 +22,9 @@ Aplikasi mobile Flutter untuk usaha penggilingan padi. Mencatat data petani, gab
 5. **Stok dedak dan laporan harian**.
 6. **Splash dan onboarding**: splash dua tahap (biru berlogo putih → logo berwarna),
    onboarding dua langkah (sambutan → nama operator).
+7. **Profil operator**: lihat identitas, aturan hitung baku, dan versi aplikasi;
+   ubah nama operator, nama penggilingan, lokasi, dan telepon (tautan lewat avatar
+   di header Beranda).
 
 ## Aturan bisnis
 
@@ -72,7 +75,18 @@ palet 60-30-10: biru `#1E6FD9` (primer), oranye `#F58220` (aksen), dan
 latar `#F2F7FC`. Semua nilai desain ada di `lib/theme/app_tokens.dart`.
 
 Layar yang tersedia: Splash, Onboarding, Beranda, Petani, Tambah/Ubah Petani,
-Daftar Gabah, Terima Gabah, Detail Proses Giling, Giling Selesai, dan Laporan Harian.
+Daftar Gabah, Terima Gabah, Detail Proses Giling, Giling Selesai, Laporan Harian,
+Profil Operator, dan Edit Profil.
+
+Aset gambar diambil langsung dari desain Stitch:
+
+| File | Dipakai di |
+| :--- | :--- |
+| `assets/images/logo/gilingku_logo.svg` | logo Stitch (biru/oranye) |
+| `assets/images/illustrations/onboarding_hero.jpg` | hero layar onboarding |
+| `assets/images/illustrations/empty_gabah_illustration.jpg` | empty state Daftar Gabah |
+| `assets/images/illustrations/error_gabah_illustration.jpg` | error view |
+| `assets/images/avatar_operator.jpg` | avatar operator di header & profil |
 
 ## Cara menjalankan
 

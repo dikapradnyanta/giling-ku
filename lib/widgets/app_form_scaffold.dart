@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
 import 'primary_button.dart';
+import 'tertiary_button.dart';
 
 /// Kerangka layar form: header, isi yang bisa digulir, dan tombol aksi di dasar layar.
 /// Tanpa navigasi bawah.
@@ -19,7 +20,9 @@ class AppFormScaffold extends StatelessWidget {
     this.onBack,
     this.onAction,
     this.actionIcon,
-  }) : plainHeader = false;
+  }) : plainHeader = false,
+       secondaryActionLabel = null,
+       onSecondaryAction = null;
 
   /// Varian header netral (putih) dengan judul di tengah.
   const AppFormScaffold.plain({
@@ -31,6 +34,8 @@ class AppFormScaffold extends StatelessWidget {
     this.onBack,
     this.onAction,
     this.actionIcon,
+    this.secondaryActionLabel,
+    this.onSecondaryAction,
   }) : plainHeader = true;
 
   final String title;
@@ -40,6 +45,10 @@ class AppFormScaffold extends StatelessWidget {
   final VoidCallback? onBack;
   final VoidCallback? onAction;
   final IconData? actionIcon;
+
+  /// Aksi tambahan (terier) di bawah tombol utama, mis. "Lihat Daftar Gabah".
+  final String? secondaryActionLabel;
+  final VoidCallback? onSecondaryAction;
   final bool plainHeader;
 
   @override
@@ -70,6 +79,8 @@ class AppFormScaffold extends StatelessWidget {
               label: actionLabel,
               icon: actionIcon,
               onPressed: onAction,
+              secondaryLabel: secondaryActionLabel,
+              onSecondaryPressed: onSecondaryAction,
             ),
           ],
         ),
@@ -181,11 +192,15 @@ class AppFormFooter extends StatelessWidget {
     required this.label,
     this.onPressed,
     this.icon,
+    this.secondaryLabel,
+    this.onSecondaryPressed,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final String? secondaryLabel;
+  final VoidCallback? onSecondaryPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +211,15 @@ class AppFormFooter extends StatelessWidget {
         AppSizes.screenPadding,
         AppSizes.screenPadding,
       ),
-      child: PrimaryButton(label: label, icon: icon, onPressed: onPressed),
+      child: Column(
+        children: [
+          PrimaryButton(label: label, icon: icon, onPressed: onPressed),
+          if (secondaryLabel != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            TertiaryButton(label: secondaryLabel!, onPressed: onSecondaryPressed),
+          ],
+        ],
+      ),
     );
   }
 }

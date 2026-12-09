@@ -82,6 +82,11 @@ class DbService {
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
+  Future<void> hapusPengaturan(String kunci) async {
+    final db = await database;
+    await db.delete('pengaturan', where: 'kunci = ?', whereArgs: [kunci]);
+  }
+
   // --- Petani ---
   Future<List<Petani>> daftarPetani() async {
     final db = await database;

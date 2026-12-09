@@ -11,12 +11,14 @@ class AppScreenHeader extends StatelessWidget {
     required this.subtitle,
     this.subtitleIcon = Icons.circle,
     this.onNotification,
+    this.onAvatarTap,
   });
 
   final String title;
   final String subtitle;
   final IconData subtitleIcon;
   final VoidCallback? onNotification;
+  final VoidCallback? onAvatarTap;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,14 @@ class AppScreenHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const OperatorAvatar(),
+          if (onAvatarTap == null)
+            const OperatorAvatar()
+          else
+            InkWell(
+              onTap: onAvatarTap,
+              customBorder: const CircleBorder(),
+              child: const OperatorAvatar(),
+            ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

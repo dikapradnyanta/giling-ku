@@ -51,6 +51,7 @@ class _BerandaScreenState extends State<BerandaScreen> {
             '${state.namaPenggilingan.isEmpty ? 'Penggilingan Padi' : state.namaPenggilingan} • Hari Ini',
         subtitleIcon: Icons.location_on_rounded,
         onNotification: () {},
+        onAvatarTap: () => context.push('/profil'),
       ),
       children: [
         HeroSummaryCard(
