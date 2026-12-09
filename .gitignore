@@ -1,0 +1,53 @@
+# Agent & AI customization folders
+.agent/
+.agents/
+_agent/
+_agents/
+.gemini/
+docs/
+
+# Environment & credentials
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+key.properties
+android/key.properties
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+secrets/
+
+# Flutter / Dart build & cache
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/doc/api/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/captures/
+android/gradlew
+android/gradlew.bat
+**/android/**/gradle-wrapper.jar
+
+# iOS / macOS
+ios/.symlinks/
+ios/Pods/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+.DS_Store
+Thumbs.db
