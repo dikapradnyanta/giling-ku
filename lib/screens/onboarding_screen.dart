@@ -289,6 +289,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.border),
             ),
+            // TODO(asset): Ganti ikon dengan foto operator saat aset foto tersedia
             child: const Icon(
               Icons.person_rounded,
               color: AppColors.primary,

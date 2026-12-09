@@ -5,6 +5,7 @@ import '../theme/app_tokens.dart';
 
 /// Area ilustrasi. Kalau [assetPath] diisi, gambar SVG asli yang dipakai;
 /// kalau tidak, tampil kotak placeholder berisi ikon Material.
+/// TODO(asset): Sisa layar yang belum punya ilustrasi final memakai kotak ikon ini.
 class IllustrationPlaceholder extends StatelessWidget {
   const IllustrationPlaceholder({
     super.key,
