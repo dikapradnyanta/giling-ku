@@ -38,7 +38,8 @@ class EmptyState extends StatelessWidget {
         children: [
           IllustrationPlaceholder(
             icon: icon,
-            size: AppSizes.illustrationSize,
+            size: AppSizes.illustrationWidth,
+            height: AppSizes.illustrationHeight,
             assetPath: assetPath,
           ),
           const SizedBox(height: AppSizes.cardGap),
@@ -136,8 +137,10 @@ class ErrorView extends StatelessWidget {
             children: [
               IllustrationPlaceholder(
                 icon: Icons.report_gmailerrorred_rounded,
-                size: AppSizes.illustrationSize,
-                assetPath: 'assets/images/illustrations/error_illustration.svg',
+                size: AppSizes.illustrationWidth,
+                height: AppSizes.illustrationHeight,
+                assetPath:
+                    'assets/images/illustrations/error_gabah_illustration.jpg',
               ),
               const SizedBox(height: AppSizes.cardGap),
               Text(

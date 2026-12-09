@@ -5,7 +5,7 @@ import '../state/app_state.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/app_text_field.dart';
-import '../widgets/illustration_placeholder.dart';
+import '../widgets/operator_avatar.dart';
 import '../widgets/primary_button.dart';
 
 /// Onboarding sekali jalan (2 langkah, sesuai desain Stitch):
@@ -57,17 +57,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // Ilustrasi hero penggilingan padi (assets/images/illustrations/)
-          const Positioned(
-            left: 0,
-            right: 0,
-            bottom: 110,
-            child: Align(
+          // Ilustrasi hero penuh (assets/images/illustrations/onboarding_hero.jpg)
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/illustrations/onboarding_hero.jpg',
+              fit: BoxFit.cover,
               alignment: Alignment.bottomCenter,
-              child: IllustrationPlaceholder(
-                size: 320,
-                assetPath: 'assets/images/illustrations/gabah_illustration.svg',
-              ),
             ),
           ),
           // Kabut atas supaya judul tetap kontras di atas ilustrasi.
@@ -280,22 +275,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       child: Row(
         children: [
-          Container(
-            width: AppSizes.avatar,
-            height: AppSizes.avatar,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.border),
-            ),
-            // TODO(asset): Ganti ikon dengan foto operator saat aset foto tersedia
-            child: const Icon(
-              Icons.person_rounded,
-              color: AppColors.primary,
-              size: 24,
-            ),
-          ),
+          const OperatorAvatar(),
           const SizedBox(width: AppSizes.cardGap),
           Expanded(
             child: Column(

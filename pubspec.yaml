@@ -31,3 +31,4 @@ flutter:
   assets:
     - assets/images/logo/
     - assets/images/illustrations/
+    - assets/images/avatar_operator.jpg

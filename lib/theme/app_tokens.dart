@@ -88,7 +88,8 @@ class AppSizes {
   static const logoLarge = 96.0; // logo di splash tahap 1
   static const logoHero = 112.0; // logo di splash tahap 2
   static const splashCircle = 384.0; // diameter lingkaran transisi putih
-  static const illustrationSize = 160.0; // lebar ilustrasi empty state
+  static const illustrationWidth = 192.0; // lebar ilustrasi empty state
+  static const illustrationHeight = 144.0; // tinggi ilustrasi empty state
 }
 
 /// Tipografi: hanya 5 gaya, pakai font bawaan Material.

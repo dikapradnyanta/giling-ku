@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
+import 'operator_avatar.dart';
 
 /// Header layar utama: avatar operator + judul + keterangan + tombol notifikasi.
 class AppScreenHeader extends StatelessWidget {
@@ -28,21 +29,7 @@ class AppScreenHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // TODO(asset): Ganti avatar placeholder dengan foto operator
-          Container(
-            width: AppSizes.avatar,
-            height: AppSizes.avatar,
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.border),
-            ),
-            child: const Icon(
-              Icons.person_rounded,
-              color: AppColors.primary,
-              size: 24,
-            ),
-          ),
+          const OperatorAvatar(),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
