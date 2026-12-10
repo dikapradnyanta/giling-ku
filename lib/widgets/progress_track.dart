@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
 
-/// Progress track 3 tahap: Diterima → Proses Giling → Selesai.
+/// Progress track 3 tahap: Diterima → Siap Giling → Selesai.
 class ProgressTrack extends StatelessWidget {
   const ProgressTrack({
     super.key,

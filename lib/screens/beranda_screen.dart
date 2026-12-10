@@ -11,6 +11,7 @@ import '../widgets/app_card.dart';
 import '../widgets/app_page.dart';
 import '../widgets/app_screen_header.dart';
 import '../widgets/app_search_bar.dart';
+import '../widgets/filter_sheet.dart';
 import '../widgets/hero_summary_card.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/progress_track.dart';
@@ -27,14 +28,26 @@ class BerandaScreen extends StatefulWidget {
 
 class _BerandaScreenState extends State<BerandaScreen> {
   String _cari = '';
+  GabahFilter _filter = const GabahFilter();
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
-    bool cocok(TransaksiGabah t) =>
-        _cari.isEmpty ||
-        t.kode.toLowerCase().contains(_cari) ||
-        t.petaniNama.toLowerCase().contains(_cari);
+    bool cocok(TransaksiGabah t) {
+      if (!(_cari.isEmpty ||
+          t.kode.toLowerCase().contains(_cari) ||
+          t.petaniNama.toLowerCase().contains(_cari))) {
+        return false;
+      }
+      // Filter dari pop-up filter (tunha status + kadar air).
+      if (_filter.kadarAir == 'Kering ≤ 14%' && t.kadarAir > 14) return false;
+      if (_filter.kadarAir == 'Basah > 14%' && t.kadarAir <= 14) return false;
+      return true;
+    }
+
+    // Status filter memilih bagian mana yang tampil.
+    final tampilAntrean = _filter.status == 'Semua' || _filter.status == 'Diterima';
+    final tampilAktivitas = _filter.status == 'Semua' || _filter.status == 'Selesai';
 
     final antrean = state.daftarTransaksi
         .where((t) => t.status == StatusTransaksi.diterima && cocok(t))
@@ -73,69 +86,75 @@ class _BerandaScreenState extends State<BerandaScreen> {
           hint: 'Cari petani atau kode gabah...',
           actionIcon: Icons.tune_rounded,
           onChanged: (v) => setState(() => _cari = v.toLowerCase()),
+          onAction: () async {
+            final hasil = await showFilterGabahSheet(context, awal: _filter);
+            if (hasil != null) setState(() => _filter = hasil);
+          },
         ),
         if (state.status == StatusData.loading)
           const LoadingView()
         else ...[
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Antrean Giling', style: AppText.heading),
-              const SizedBox(height: AppSizes.cardGap),
-              if (antrean.isEmpty)
-                EmptyState(
-                  title: 'Belum Ada Antrean Giling',
-                  message:
-                      'Catat gabah yang masuk hari ini untuk mulai menghitung hasil beras dan dedak.',
-                  icon: Icons.grain_rounded,
-                  assetPath:
-                      'assets/images/illustrations/empty_gabah_illustration.jpg',
-                  action: PrimaryButton(
-                    label: 'Terima Gabah',
-                    icon: Icons.add_rounded,
-                    onPressed: () => context.push('/gabah/terima'),
+          if (tampilAntrean)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Antrean Giling', style: AppText.heading),
+                const SizedBox(height: AppSizes.cardGap),
+                if (antrean.isEmpty)
+                  EmptyState(
+                    title: 'Belum Ada Antrean Giling',
+                    message:
+                        'Catat gabah yang masuk hari ini untuk mulai menghitung hasil beras dan dedak.',
+                    icon: Icons.grain_rounded,
+                    assetPath:
+                        'assets/images/illustrations/empty_gabah_illustration.jpg',
+                    action: PrimaryButton(
+                      label: 'Terima Gabah',
+                      icon: Icons.add_rounded,
+                      onPressed: () => context.push('/gabah/terima'),
+                    ),
+                  )
+                else
+                  CardList(
+                    children: [
+                      for (final t in antrean) _AntreanCard(transaksi: t),
+                    ],
                   ),
-                )
-              else
-                CardList(
+              ],
+            ),
+          if (tampilAktivitas)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    for (final t in antrean) _AntreanCard(transaksi: t),
+                    Text('Aktivitas Terbaru', style: AppText.heading),
+                    InkWell(
+                      onTap: () => context.read<HomeTabs>().goto(2),
+                      child: Text('Lihat Semua', style: AppText.caption),
+                    ),
                   ],
                 ),
-            ],
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Aktivitas Terbaru', style: AppText.heading),
-                  InkWell(
-                    onTap: () => context.read<HomeTabs>().goto(2),
-                    child: Text('Lihat Semua', style: AppText.caption),
+                const SizedBox(height: AppSizes.cardGap),
+                if (aktivitas.isEmpty)
+                  const EmptyState(
+                    title: 'Belum Ada Aktivitas',
+                    message:
+                        'Gabah yang sudah selesai digiling akan muncul di sini beserta ongkosnya.',
+                    icon: Icons.history_rounded,
+                    assetPath:
+                        'assets/images/illustrations/empty_aktivitas_illustration.jpg',
+                  )
+                else
+                  CardList(
+                    children: [
+                      for (final t in aktivitas.take(3))
+                        _AktivitasCard(transaksi: t),
+                    ],
                   ),
-                ],
-              ),
-              const SizedBox(height: AppSizes.cardGap),
-              if (aktivitas.isEmpty)
-                const EmptyState(
-                  title: 'Belum Ada Aktivitas',
-                  message:
-                      'Gabah yang sudah selesai digiling akan muncul di sini beserta ongkosnya.',
-                  icon: Icons.history_rounded,
-                  assetPath:
-                      'assets/images/illustrations/empty_aktivitas_illustration.jpg',
-                )
-              else
-                CardList(
-                  children: [
-                    for (final t in aktivitas.take(3))
-                      _AktivitasCard(transaksi: t),
-                  ],
-                ),
-            ],
-          ),
+              ],
+            ),
         ],
       ],
     );

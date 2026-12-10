@@ -138,6 +138,8 @@ class LaporanScreen extends StatelessWidget {
                 message:
                     'Laporan harian akan terisi setelah ada gabah yang selesai digiling.',
                 icon: Icons.bar_chart_rounded,
+                assetPath:
+                    'assets/images/illustrations/empty_laporan_illustration.jpg',
               )
             else
               CardList(

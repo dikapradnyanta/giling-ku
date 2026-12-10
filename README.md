@@ -28,6 +28,9 @@ Aplikasi mobile Flutter untuk usaha penggilingan padi. Mencatat data petani, gab
 8. **State & dialog**: tiap layar punya kondisi kosong, memuat, dan gagal memuat
    dengan ilustrasi sendiri; konfirmasi dua aksi (hapus petani, selesai giling) dan
    flash pop-up (sukses, peringatan kadar air, gagal simpan) sesuai desain Stitch.
+9. **Pop-up filter & urutkan**: tombol "tune" di Beranda membuka filter status +
+   kadar air; tombol "sort" di Daftar Petani membuka pilihan urutan (nama A–Z,
+   gabah terbanyak, transaksi terbanyak, terbaru).
 
 ## Aturan bisnis
 
@@ -91,6 +94,7 @@ Aset gambar diambil langsung dari desain Stitch:
 | `assets/images/illustrations/empty_aktivitas_illustration.jpg` | empty state aktivitas |
 | `assets/images/illustrations/empty_petani_illustration.jpg` | empty state daftar petani |
 | `assets/images/illustrations/empty_search_illustration.jpg` | empty state pencarian |
+| `assets/images/illustrations/empty_laporan_illustration.jpg` | empty state laporan harian |
 | `assets/images/illustrations/error_gabah_illustration.jpg` | error view |
 | `assets/images/dialogs/emblem_*.svg` | lambang dialog (bahaya/sukses/peringatan/gagal) |
 | `assets/images/avatar_operator.jpg` | avatar operator di header & profil |
@@ -132,6 +136,8 @@ Aturan bisnis diuji di folder `test/`:
 7. Splash selesai setelah data siap dan transisi tahap 2 berakhir.
 8. Dialog konfirmasi mengembalikan pilihan pengguna (batal/konfirmasi).
 9. Flash pop-up menampilkan lambang dan menutup saat diminerti.
+10. Pop-up filter mengembalikan status dan kadar air terpilih.
+11. Pop-up urutkan mengembalikan opsi yang dipilih.
 
 ## Screenshot
 

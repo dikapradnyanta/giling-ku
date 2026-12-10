@@ -11,6 +11,7 @@ import '../widgets/app_dialog.dart';
 import '../widgets/app_page.dart';
 import '../widgets/app_screen_header.dart';
 import '../widgets/app_search_bar.dart';
+import '../widgets/filter_sheet.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/secondary_button.dart';
 import '../widgets/state_views.dart';
@@ -25,6 +26,7 @@ class PetaniScreen extends StatefulWidget {
 
 class _PetaniScreenState extends State<PetaniScreen> {
   String _cari = '';
+  UrutanPilihan _urutan = const UrutanPilihan();
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,24 @@ class _PetaniScreenState extends State<PetaniScreen> {
               p.nama.toLowerCase().contains(_cari) ||
               p.subak.toLowerCase().contains(_cari),
         )
-        .toList();
+        .toList()
+      ..sort((a, b) {
+        switch (_urutan.opsi) {
+          case UrutkanPetani.nama:
+            final banding = a.nama.toLowerCase().compareTo(
+              b.nama.toLowerCase(),
+            );
+            return _urutan.turun ? -banding : banding;
+          case UrutkanPetani.gabah:
+            return (bobot[b.id ?? 0] ?? 0).compareTo(bobot[a.id ?? 0] ?? 0);
+          case UrutkanPetani.transaksi:
+            return (transaksi[b.id ?? 0] ?? 0).compareTo(
+              transaksi[a.id ?? 0] ?? 0,
+            );
+          case UrutkanPetani.terbaru:
+            return (b.id ?? 0).compareTo(a.id ?? 0);
+        }
+      });
 
     return AppPage(
       header: AppScreenHeader(
@@ -52,6 +71,10 @@ class _PetaniScreenState extends State<PetaniScreen> {
           hint: 'Cari nama petani atau subak...',
           actionIcon: Icons.sort_rounded,
           onChanged: (v) => setState(() => _cari = v.toLowerCase()),
+          onAction: () async {
+            final hasil = await showUrutkanPetaniSheet(context, awal: _urutan);
+            if (hasil != null) setState(() => _urutan = hasil);
+          },
         ),
         PrimaryButton(
           label: 'Tambah Petani',

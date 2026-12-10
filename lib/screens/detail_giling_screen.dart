@@ -127,7 +127,7 @@ class _DetailGilingScreenState extends State<DetailGilingScreen> {
               ),
               const SizedBox(height: AppSizes.cardGap),
               const ProgressTrack(
-                labels: ['Diterima', 'Proses Giling', 'Selesai'],
+                labels: ['Diterima', 'Siap Giling', 'Selesai'],
                 activeStep: 1,
               ),
             ],

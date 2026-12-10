@@ -65,6 +65,7 @@ class AppRadius {
 class AppSizes {
   AppSizes._();
   static const minTap = 48.0; // area sentuh minimum
+  static const chipHeight = 40.0; // chip di dalam pop-up filter
   static const buttonHeight = 52.0;
   static const screenPadding = AppSpacing.xl;
   static const avatar = 44.0; // foto operator di header
