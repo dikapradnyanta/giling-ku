@@ -7,6 +7,7 @@ import '../models/transaksi_gabah.dart';
 import '../state/app_state.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/app_card.dart';
+import '../widgets/app_dialog.dart';
 import '../widgets/app_form_scaffold.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/error_banner.dart';
@@ -190,17 +191,55 @@ class _TerimaGabahScreenState extends State<TerimaGabahScreen> {
     if (_errBerat != null || _errKadarAir != null || _errPetani != null) return;
 
     final kode = await state.kodeBerikutnya();
-    await state.simpanTransaksi(
-      TransaksiGabah(
-        kode: kode,
-        petaniId: _petaniId!,
-        beratGabah: _beratValue,
-        kadarAir: _kadarValue,
-        metode: _metode,
-        status: _status,
-        tanggal: DateTime.now(),
-      ),
-    );
+    try {
+      await state.simpanTransaksi(
+        TransaksiGabah(
+          kode: kode,
+          petaniId: _petaniId!,
+          beratGabah: _beratValue,
+          kadarAir: _kadarValue,
+          metode: _metode,
+          status: _status,
+          tanggal: DateTime.now(),
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        await showAppFlashDialog(
+          context,
+          kind: FlashKind.gagal,
+          title: 'Gagal Menyimpan Data',
+          message:
+              'Penyimpanan perangkat tidak merespons. Periksa ruang penyimpanan lalu coba lagi.',
+          actionLabel: 'Coba Lagi',
+          onAction: _simpan,
+        );
+      }
+      return;
+    }
+
+    if (!mounted) return;
+    if (_status == StatusTransaksi.ditolak) {
+      await showAppFlashDialog(
+        context,
+        kind: FlashKind.peringatan,
+        title: 'Kadar Air Melebihi 14%',
+        message:
+            'Kadar air tercatat ${MillingRules.formatAngka(_kadarValue)}%. '
+            'Gabah sebaiknya dijemur dulu sebelum digiling.',
+        actionLabel: 'Mengerti',
+      );
+    } else {
+      await showAppFlashDialog(
+        context,
+        kind: FlashKind.sukses,
+        title: 'Gabah Diterima',
+        message:
+            'Gabah ${MillingRules.formatAngka(_beratValue)} kg sudah masuk '
+            'antrean giling hari ini.',
+        actionLabel: 'Mengerti',
+      );
+    }
     if (mounted) context.pop();
   }
 }

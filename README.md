@@ -25,6 +25,9 @@ Aplikasi mobile Flutter untuk usaha penggilingan padi. Mencatat data petani, gab
 7. **Profil operator**: lihat identitas, aturan hitung baku, dan versi aplikasi;
    ubah nama operator, nama penggilingan, lokasi, dan telepon (tautan lewat avatar
    di header Beranda).
+8. **State & dialog**: tiap layar punya kondisi kosong, memuat, dan gagal memuat
+   dengan ilustrasi sendiri; konfirmasi dua aksi (hapus petani, selesai giling) dan
+   flash pop-up (sukses, peringatan kadar air, gagal simpan) sesuai desain Stitch.
 
 ## Aturan bisnis
 
@@ -84,8 +87,12 @@ Aset gambar diambil langsung dari desain Stitch:
 | :--- | :--- |
 | `assets/images/logo/gilingku_logo.svg` | logo Stitch (biru/oranye) |
 | `assets/images/illustrations/onboarding_hero.jpg` | hero layar onboarding |
-| `assets/images/illustrations/empty_gabah_illustration.jpg` | empty state Daftar Gabah |
+| `assets/images/illustrations/empty_gabah_illustration.jpg` | empty state antrean giling |
+| `assets/images/illustrations/empty_aktivitas_illustration.jpg` | empty state aktivitas |
+| `assets/images/illustrations/empty_petani_illustration.jpg` | empty state daftar petani |
+| `assets/images/illustrations/empty_search_illustration.jpg` | empty state pencarian |
 | `assets/images/illustrations/error_gabah_illustration.jpg` | error view |
+| `assets/images/dialogs/emblem_*.svg` | lambang dialog (bahaya/sukses/peringatan/gagal) |
 | `assets/images/avatar_operator.jpg` | avatar operator di header & profil |
 
 ## Cara menjalankan
@@ -123,6 +130,8 @@ Aturan bisnis diuji di folder `test/`:
 5. Kadar air 14% diterima, 14,1% ditolak.
 6. Gabah di atas batas kadar air disimpan dengan status `Ditolak`.
 7. Splash selesai setelah data siap dan transisi tahap 2 berakhir.
+8. Dialog konfirmasi mengembalikan pilihan pengguna (batal/konfirmasi).
+9. Flash pop-up menampilkan lambang dan menutup saat diminerti.
 
 ## Screenshot
 

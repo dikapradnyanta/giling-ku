@@ -15,6 +15,7 @@ import '../widgets/primary_button.dart';
 import '../widgets/secondary_button.dart';
 import '../widgets/state_views.dart';
 import '../widgets/status_chip.dart';
+import '../widgets/tertiary_button.dart';
 
 class GabahScreen extends StatefulWidget {
   const GabahScreen({super.key});
@@ -68,6 +69,23 @@ class _GabahScreenState extends State<GabahScreen> {
         ),
         if (state.status == StatusData.loading)
           const LoadingView()
+        else if (daftar.isEmpty && state.daftarTransaksi.isNotEmpty)
+          EmptyState(
+            title: 'Data Tidak Ditemukan',
+            message:
+                'Coba ubah kata kunci pencarian atau pilih filter status lainnya.',
+            icon: Icons.search_off_rounded,
+            assetPath:
+                'assets/images/illustrations/empty_search_illustration.jpg',
+            action: TertiaryButton(
+              label: 'Reset Filter',
+              icon: Icons.restart_alt_rounded,
+              onPressed: () => setState(() {
+                _cari = '';
+                _filter = 'Semua';
+              }),
+            ),
+          )
         else if (daftar.isEmpty)
           EmptyState(
             title: 'Belum Ada Data Gabah',

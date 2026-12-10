@@ -22,11 +22,17 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _kendali = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
   );
+
+  /// Progress bar "Memuat data penggilingan..." (berulang).
+  late final AnimationController _isi = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  )..repeat();
 
   Timer? _jam;
   bool _minimalTerbaca = false;
@@ -60,6 +66,7 @@ class _SplashScreenState extends State<SplashScreen>
   void dispose() {
     _jam?.cancel();
     _kendali.dispose();
+    _isi.dispose();
     super.dispose();
   }
 
@@ -126,12 +133,21 @@ class _SplashScreenState extends State<SplashScreen>
               textAlign: TextAlign.center,
             ),
             const Spacer(),
-            const SizedBox(
-              width: 28,
-              height: 28,
-              child: CircularProgressIndicator(
-                color: AppColors.onPrimary,
-                strokeWidth: 2.5,
+            SizedBox(
+              width: 220,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.full),
+                child: AnimatedBuilder(
+                  animation: _isi,
+                  builder: (context, _) => LinearProgressIndicator(
+                    value: 0.3 + 0.7 * _isi.value,
+                    minHeight: 6,
+                    backgroundColor: AppColors.onPrimary.withValues(
+                      alpha: 0.25,
+                    ),
+                    valueColor: const AlwaysStoppedAnimation(AppColors.onPrimary),
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.md),

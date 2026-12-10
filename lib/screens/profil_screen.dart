@@ -6,6 +6,7 @@ import '../logic/milling_rules.dart';
 import '../state/app_state.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/app_card.dart';
+import '../widgets/app_dialog.dart';
 import '../widgets/app_form_scaffold.dart';
 import '../widgets/info_row.dart';
 import '../widgets/operator_avatar.dart';
@@ -159,26 +160,16 @@ class ProfilScreen extends StatelessWidget {
   }
 
   Future<void> _gantiOperator(BuildContext context) async {
-    final boleh = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Ganti operator?'),
-        content: const Text(
-          'Nama operator akan dikosongkan dan onboarding tampil lagi.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Ganti'),
-          ),
-        ],
-      ),
+    final boleh = await showAppConfirmDialog(
+      context,
+      title: 'Ganti Operator?',
+      message: 'Nama operator akan dikosongkan dan layar onboarding tampil lagi.',
+      cancelLabel: 'Batal',
+      confirmLabel: 'Ya, Ganti',
+      destructive: true,
+      emblemAsset: 'assets/images/dialogs/emblem_warning.svg',
     );
-    if (boleh == true && context.mounted) {
+    if (boleh && context.mounted) {
       await context.read<AppState>().gantiOperator();
       if (context.mounted) context.go('/');
     }

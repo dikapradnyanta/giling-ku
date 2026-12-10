@@ -110,13 +110,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: AppSizes.sectionGap),
                   Text(
-                    'Kelola Penggilingan Padi Lebih Cepat & Rapi',
+                    'Kelola Penggilingan Padi Jadi Lebih Mudah',
                     style: AppText.title,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Catat gabah masuk, cek batas kadar air 14%, serta hitung '
-                    'hasil beras dan ongkos giling otomatis.',
+                    'Pantau gabah masuk, kadar air, hasil beras, hingga ongkos '
+                    'giling dalam satu aplikasi.',
                     style: AppText.body.copyWith(
                       color: AppColors.textSecondary,
                     ),

@@ -7,11 +7,14 @@ import '../models/petani.dart';
 import '../state/app_state.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/app_card.dart';
+import '../widgets/app_dialog.dart';
 import '../widgets/app_page.dart';
 import '../widgets/app_screen_header.dart';
 import '../widgets/app_search_bar.dart';
 import '../widgets/primary_button.dart';
+import '../widgets/secondary_button.dart';
 import '../widgets/state_views.dart';
+import '../widgets/tertiary_button.dart';
 
 class PetaniScreen extends StatefulWidget {
   const PetaniScreen({super.key});
@@ -57,12 +60,33 @@ class _PetaniScreenState extends State<PetaniScreen> {
         ),
         if (state.status == StatusData.loading)
           const LoadingView()
-        else if (daftar.isEmpty)
-          const EmptyState(
-            title: 'Belum Ada Petani',
+        else if (daftar.isEmpty && _cari.isNotEmpty)
+          EmptyState(
+            title: 'Data Tidak Ditemukan',
             message:
-                'Tekan "Tambah Petani" untuk mencatat petani baru beserta subak dan nomor teleponnya.',
+                'Coba ubah kata kunci pencarian atau pilih filter status lainnya.',
+            icon: Icons.search_off_rounded,
+            assetPath:
+                'assets/images/illustrations/empty_search_illustration.jpg',
+            action: TertiaryButton(
+              label: 'Reset Filter',
+              icon: Icons.restart_alt_rounded,
+              onPressed: () => setState(() => _cari = ''),
+            ),
+          )
+        else if (daftar.isEmpty)
+          EmptyState(
+            title: 'Belum Ada Data Petani',
+            message:
+                'Tambahkan data petani agar pencatatan gabah masuk lebih cepat.',
             icon: Icons.groups_rounded,
+            assetPath:
+                'assets/images/illustrations/empty_petani_illustration.jpg',
+            action: SecondaryButton(
+              label: 'Tambah Petani',
+              icon: Icons.person_add_rounded,
+              onPressed: () => context.push('/petani/tambah'),
+            ),
           )
         else
           CardList(
@@ -83,27 +107,17 @@ class _PetaniScreenState extends State<PetaniScreen> {
 
   Future<void> _konfirmasiHapus(BuildContext context, Petani petani) async {
     final state = context.read<AppState>();
-    final boleh = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Hapus data petani?'),
-        content: Text(
-          'Data "${petani.nama}" akan dihapus permanen dari penyimpanan lokal.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(foregroundColor: AppColors.errorFg),
-            child: const Text('Hapus'),
-          ),
-        ],
-      ),
+    final boleh = await showAppConfirmDialog(
+      context,
+      title: 'Hapus Data Petani?',
+      message: 'Data berikut akan dihapus permanen dari daftar.',
+      highlight: petani.nama,
+      cancelLabel: 'Tidak, Simpan',
+      confirmLabel: 'Ya, Hapus!',
+      destructive: true,
+      emblemAsset: 'assets/images/dialogs/emblem_danger.svg',
     );
-    if (boleh == true && petani.id != null) {
+    if (boleh && petani.id != null) {
       await state.hapusPetani(petani.id!);
     }
   }

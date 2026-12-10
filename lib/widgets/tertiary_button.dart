@@ -23,7 +23,7 @@ class TertiaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.surface,
+          backgroundColor: AppColors.background,
           foregroundColor: AppColors.primary,
           side: const BorderSide(color: AppColors.border),
           shape: const StadiumBorder(),

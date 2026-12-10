@@ -7,6 +7,7 @@ import '../models/transaksi_gabah.dart';
 import '../state/app_state.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/app_card.dart';
+import '../widgets/app_dialog.dart';
 import '../widgets/app_form_scaffold.dart';
 import '../widgets/error_banner.dart';
 import '../widgets/info_row.dart';
@@ -214,12 +215,49 @@ class _DetailGilingScreenState extends State<DetailGilingScreen> {
 
   Future<void> _selesai(BuildContext context, TransaksiGabah transaksi) async {
     final state = context.read<AppState>();
-    await state.simpanTransaksi(
-      transaksi.copyWith(metode: _metode, status: StatusTransaksi.selesai),
+    final boleh = await showAppConfirmDialog(
+      context,
+      title: 'Selesaikan Proses Giling?',
+      message:
+          'Hasil beras dan dedak akan langsung dicatat ke laporan harian.',
+      highlight:
+          '${MillingRules.formatAngka(transaksi.hasilBeras)} kg beras • '
+          '${MillingRules.formatAngka(transaksi.dedak)} kg dedak',
+      cancelLabel: 'Periksa Lagi',
+      confirmLabel: 'Ya, Selesaikan',
     );
-    if (context.mounted) {
-      context.pushReplacement('/gabah/${transaksi.id}/selesai');
+    if (!boleh || !context.mounted) return;
+
+    try {
+      await state.simpanTransaksi(
+        transaksi.copyWith(metode: _metode, status: StatusTransaksi.selesai),
+      );
+    } catch (_) {
+      if (context.mounted) {
+        await showAppFlashDialog(
+          context,
+          kind: FlashKind.gagal,
+          title: 'Gagal Menyimpan Data',
+          message:
+              'Penyimpanan perangkat tidak merespons. Periksa ruang penyimpanan lalu coba lagi.',
+          actionLabel: 'Coba Lagi',
+          onAction: () => _selesai(context, transaksi),
+        );
+      }
+      return;
     }
+
+    if (!context.mounted) return;
+    await showAppFlashDialog(
+      context,
+      kind: FlashKind.sukses,
+      title: 'Proses Giling Disimpan',
+      message:
+          'Hasil beras ${MillingRules.formatAngka(transaksi.hasilBeras)} kg '
+          'dan ongkos giling sudah masuk ke laporan harian.',
+      actionLabel: 'Lihat Hasil Giling',
+      onAction: () => context.pushReplacement('/gabah/${transaksi.id}/selesai'),
+    );
   }
 }
 

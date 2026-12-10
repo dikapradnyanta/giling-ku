@@ -62,14 +62,31 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// Kondisi memuat.
-class LoadingView extends StatelessWidget {
+/// Kondisi memuat: pratinjau skeleton + progress bar + keterangan.
+class LoadingView extends StatefulWidget {
   const LoadingView({
     super.key,
     this.message = 'Mengambil catatan petani dan transaksi dari perangkat.',
   });
 
   final String message;
+
+  @override
+  State<LoadingView> createState() => _LoadingViewState();
+}
+
+class _LoadingViewState extends State<LoadingView>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _kendali = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _kendali.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,19 +101,79 @@ class LoadingView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(
-            width: 36,
-            height: 36,
-            child: CircularProgressIndicator(
-              color: AppColors.primary,
-              strokeWidth: 3,
+          Container(
+            width: 220,
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: const BoxDecoration(
+                        color: AppColors.primarySoft,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            height: 10,
+                            width: 120,
+                            decoration: BoxDecoration(
+                              color: AppColors.primarySoft,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.full,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Container(
+                            height: 8,
+                            width: 80,
+                            decoration: BoxDecoration(
+                              color: AppColors.border,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.full,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.full),
+                  child: AnimatedBuilder(
+                    animation: _kendali,
+                    builder: (context, _) => LinearProgressIndicator(
+                      value: 0.3 + 0.7 * _kendali.value,
+                      minHeight: 6,
+                      backgroundColor: AppColors.border,
+                      valueColor: const AlwaysStoppedAnimation(
+                        AppColors.primary,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: AppSizes.cardGap),
           Text('Memuat Data...', style: AppText.heading),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            message,
+            widget.message,
             style: AppText.caption.copyWith(color: AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),

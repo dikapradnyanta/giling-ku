@@ -88,6 +88,8 @@ class _BerandaScreenState extends State<BerandaScreen> {
                   message:
                       'Catat gabah yang masuk hari ini untuk mulai menghitung hasil beras dan dedak.',
                   icon: Icons.grain_rounded,
+                  assetPath:
+                      'assets/images/illustrations/empty_gabah_illustration.jpg',
                   action: PrimaryButton(
                     label: 'Terima Gabah',
                     icon: Icons.add_rounded,
@@ -120,8 +122,10 @@ class _BerandaScreenState extends State<BerandaScreen> {
                 const EmptyState(
                   title: 'Belum Ada Aktivitas',
                   message:
-                      'Gabah yang sudah digiling akan muncul di sini beserta ongkosnya.',
+                      'Gabah yang sudah selesai digiling akan muncul di sini beserta ongkosnya.',
                   icon: Icons.history_rounded,
+                  assetPath:
+                      'assets/images/illustrations/empty_aktivitas_illustration.jpg',
                 )
               else
                 CardList(
