@@ -8,7 +8,7 @@ Aplikasi mobile Flutter untuk usaha penggilingan padi. Mencatat data petani, gab
 | :--- | :--- |
 | Nama | I Komang Dika Pradnyanta |
 | NIM | 2401020089 |
-| Kelas | TI PAGI3 |
+| Kelas | IF PAGI3 |
 | Mata kuliah | Pemrograman Mobile (IF23P1903) |
 | Dosen | Ida Bagus Kresna Sudiatmika, S.Kom., M.T. |
 | Judul aplikasi | GilingKu (Aplikasi Penggilingan Padi) |
