@@ -26,7 +26,8 @@ class DetailGilingScreen extends StatefulWidget {
 }
 
 class _DetailGilingScreenState extends State<DetailGilingScreen> {
-  MetodeOngkos _metode = MetodeOngkos.uang;
+  /// Kosong = pakai metode dari transaksi (pilihan di form Terima Gabah).
+  MetodeOngkos? _metode;
 
   TransaksiGabah? _cari() {
     final state = context.read<AppState>();
@@ -45,6 +46,8 @@ class _DetailGilingScreenState extends State<DetailGilingScreen> {
         ),
       );
     }
+
+    final metode = _metode ?? transaksi.metode;
 
     // Gabah ditolak (kadar air di atas batas) tidak bisa masuk proses giling.
     if (transaksi.status == StatusTransaksi.ditolak) {
@@ -177,7 +180,7 @@ class _DetailGilingScreenState extends State<DetailGilingScreen> {
               ),
               const SizedBox(height: AppSizes.cardGap),
               MetodeOngkosToggle(
-                value: _metode == MetodeOngkos.uang ? 0 : 1,
+                value: metode == MetodeOngkos.uang ? 0 : 1,
                 onChanged: (i) => setState(
                   () => _metode = i == 0
                       ? MetodeOngkos.uang
@@ -194,13 +197,13 @@ class _DetailGilingScreenState extends State<DetailGilingScreen> {
                   items: [
                     InfoItem(
                       'Ongkos Pabrik',
-                      _metode == MetodeOngkos.uang
+                      metode == MetodeOngkos.uang
                           ? 'Rp ${MillingRules.formatAngka(transaksi.ongkosUang)}'
                           : '${MillingRules.formatAngka(transaksi.ongkosNatura)} kg beras',
                     ),
                     InfoItem(
                       'Dibawa Petani',
-                      '${MillingRules.formatAngka(MillingRules.berasDibawaPetani(transaksi.beratGabah, _metode))} kg',
+                      '${MillingRules.formatAngka(MillingRules.berasDibawaPetani(transaksi.beratGabah, metode))} kg',
                       valueColor: AppColors.successFg,
                     ),
                   ],
@@ -230,7 +233,10 @@ class _DetailGilingScreenState extends State<DetailGilingScreen> {
 
     try {
       await state.simpanTransaksi(
-        transaksi.copyWith(metode: _metode, status: StatusTransaksi.selesai),
+        transaksi.copyWith(
+          metode: _metode ?? transaksi.metode,
+          status: StatusTransaksi.selesai,
+        ),
       );
     } catch (_) {
       if (context.mounted) {

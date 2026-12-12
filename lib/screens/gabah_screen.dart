@@ -117,6 +117,7 @@ class _TransaksiCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ditolak = transaksi.status == StatusTransaksi.ditolak;
     final selesai = transaksi.status == StatusTransaksi.selesai;
+    final natura = transaksi.metode == MetodeOngkos.natura;
     final statusLabel = switch (transaksi.status) {
       StatusTransaksi.diterima => 'diterima',
       StatusTransaksi.selesai => 'selesai',
@@ -189,13 +190,17 @@ class _TransaksiCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        selesai ? 'Ongkos Natura' : 'Estimasi Beras',
+                        selesai
+                            ? (natura ? 'Ongkos Natura' : 'Ongkos Uang')
+                            : 'Estimasi Beras',
                         style: AppText.caption,
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         selesai
-                            ? '${MillingRules.formatAngka(transaksi.ongkosNatura)} kg beras'
+                            ? (natura
+                                  ? '${MillingRules.formatAngka(transaksi.ongkosNatura)} kg beras'
+                                  : 'Rp ${MillingRules.formatAngka(transaksi.ongkosUang)}')
                             : '${MillingRules.formatAngka(transaksi.hasilBeras)} kg',
                         style: AppText.body,
                       ),

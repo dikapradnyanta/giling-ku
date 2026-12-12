@@ -58,7 +58,7 @@ Contoh untuk gabah 1.000 kg:
 - `go_router` untuk navigasi
 - `provider` untuk state management
 - `sqflite` untuk penyimpanan lokal
-- `flutter_svg` untuk logo GilingKu (`assets/images/gilingku_logo.svg`)
+- `flutter_svg` untuk logo GilingKu (`assets/images/logo/gilingku_logo.svg`)
 
 ## Struktur proyek
 
@@ -141,12 +141,12 @@ Aturan bisnis diuji di folder `test/`:
 
 ## Screenshot
 
-Tambahkan minimal 4 screenshot ke folder `screenshots/` sebelum pengumpulan.
+Screenshot aplikasi (emulator Android, data contoh):
 
 | Beranda | Data petani |
 | :---: | :---: |
-| <!-- TODO: ![Beranda](screenshots/01_beranda.png) --> | <!-- TODO: ![Data Petani](screenshots/02_petani.png) --> |
+| ![Beranda](screenshots/01_beranda.png) | ![Data Petani](screenshots/02_petani.png) |
 
 | Terima dan proses gabah | Laporan harian dan stok dedak |
 | :---: | :---: |
-| <!-- TODO: ![Gabah](screenshots/03_gabah.png) --> | <!-- TODO: ![Laporan](screenshots/04_laporan.png) --> |
+| ![Gabah](screenshots/03_gabah.png) | ![Laporan](screenshots/04_laporan.png) |
